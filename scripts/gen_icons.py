@@ -1,6 +1,6 @@
 """Build the icon font subset and glyph table from Material Symbols Rounded.
 
-    python -m pip install fonttools
+    python -m pip install fonttools skia-pathops
     # download once (Apache 2.0, github.com/google/material-design-icons, variablefont/):
     #   MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf  -> build/_dl/MSR.ttf
     #   MaterialSymbolsRounded[FILL,GRAD,opsz,wght].codepoints -> build/_dl/MSR.codepoints
@@ -8,13 +8,14 @@
 
 Reads scripts/icons.json ({ app icon name: material symbol name }) and writes
 fonts/MaterialSymbolsRounded.ttf (static FILL=0 GRAD=0 opsz=24 wght=400, only the used glyphs) and
-qml/IconGlyphs.js. Exits non-zero if a symbol name is not in the codepoints file.
+qml/IconGlyphs.js. Overlapping contours are merged: Qt Quick's distance-field text rendering draws
+overlaps as cracks in the icon. Exits non-zero if a symbol name is not in the codepoints file.
 
 Flow (each step prints ==> [n/5]):
     1 read MSR.codepoints (name -> codepoint)
     2 read icons.json, stop if a symbol is missing
     3 fix the variable font at FILL=0 GRAD=0 opsz=24 wght=400
-    4 subset it to the used glyphs -> fonts/MaterialSymbolsRounded.ttf
+    4 subset it to the used glyphs, merge overlapping contours -> fonts/MaterialSymbolsRounded.ttf
     5 write qml/IconGlyphs.js
 """
 import argparse
@@ -24,6 +25,7 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.removeOverlaps import removeOverlaps
 from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,6 +69,7 @@ def main() -> int:
     sub = subset.Subsetter(opts)
     sub.populate(unicodes=sorted({codepoints[v] for v in icons.values()}))
     sub.subset(font)
+    removeOverlaps(font)
     out_font = ROOT / "fonts" / "MaterialSymbolsRounded.ttf"
     font.save(out_font)
 
