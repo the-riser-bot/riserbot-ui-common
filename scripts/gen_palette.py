@@ -1,4 +1,4 @@
-"""Generate qml/theme/Palette.js: Material 3 colour roles for the nine accents, dark and light.
+"""Generate qml/Palette.js: Material 3 colour roles for the nine accents, dark and light.
 
     python -m pip install materialyoucolor        # MIT, Python port of material-color-utilities
     python scripts/gen_palette.py
@@ -14,7 +14,7 @@ Exits non-zero if any text/background pair is below WCAG 4.5:1.
 Flow (each step prints ==> [n/3]):
     1 build the M3 roles for every accent x (dark, light)
     2 check the WCAG contrast of each text/background pair, stop if any is below 4.5:1
-    3 write qml/theme/Palette.js
+    3 write qml/Palette.js
 """
 import sys
 from pathlib import Path
@@ -22,7 +22,7 @@ from pathlib import Path
 from materialyoucolor.hct import Hct
 from materialyoucolor.palettes.tonal_palette import TonalPalette
 
-OUT = Path(__file__).resolve().parent.parent / "qml" / "theme" / "Palette.js"
+OUT = Path(__file__).resolve().parent.parent / "qml" / "Palette.js"
 
 # Accent name -> seed colour (the swatch `preview` colours); None = neutral grey.
 SEEDS = {

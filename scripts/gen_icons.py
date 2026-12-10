@@ -8,14 +8,14 @@
 
 Reads scripts/icons.json ({ app icon name: material symbol name }) and writes
 fonts/MaterialSymbolsRounded.ttf (static FILL=0 GRAD=0 opsz=24 wght=400, only the used glyphs) and
-qml/components/IconGlyphs.js. Exits non-zero if a symbol name is not in the codepoints file.
+qml/IconGlyphs.js. Exits non-zero if a symbol name is not in the codepoints file.
 
 Flow (each step prints ==> [n/5]):
     1 read MSR.codepoints (name -> codepoint)
     2 read icons.json, stop if a symbol is missing
     3 fix the variable font at FILL=0 GRAD=0 opsz=24 wght=400
     4 subset it to the used glyphs -> fonts/MaterialSymbolsRounded.ttf
-    5 write qml/components/IconGlyphs.js
+    5 write qml/IconGlyphs.js
 """
 import argparse
 import json
@@ -77,7 +77,7 @@ def main() -> int:
     for i, (name, sym) in enumerate(items):
         lines.append(f'    "{name}": "{js_escape(codepoints[sym])}"' + ("," if i < len(items) - 1 else "") + f"   // {sym}")
     lines.append("}")
-    (ROOT / "qml" / "components" / "IconGlyphs.js").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "qml" / "IconGlyphs.js").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"ok: {len(icons)} icons, {len({codepoints[v] for v in icons.values()})} glyphs, {out_font.stat().st_size // 1024} KB")
     return 0
 
