@@ -2,7 +2,7 @@
 
 [English](README.md) | [繁體中文](README.zh-TW.md)
 
-UI assets shared by the RiserBot Pi UI and desktop app: colour palette, icon table, fonts and one C++ header. There is nothing to build here.
+UI assets shared by the RiserBot Pi UI and desktop app: colour palette, icon table and fonts (data files, no framework code). There is nothing to build here.
 
 It is consumed as the git submodule `external/ui-common` by [riserbot-frontend](https://github.com/the-riser-bot/riserbot-frontend) and [riserbot-desktop](https://github.com/the-riser-bot/riserbot-desktop).
 
@@ -10,9 +10,8 @@ It is consumed as the git submodule `external/ui-common` by [riserbot-frontend](
 
 | Path | Description |
 |---|---|
-| `src/Singleton.h` | `RB_SINGLETON`: one instance shared by QML and C++ |
-| `qml/Palette.js` | Material 3 colour roles, nine accents, dark and light (generated) |
-| `qml/IconGlyphs.js` | App icon name to font glyph (generated) |
+| `data/palette.json` | Material 3 colour roles, nine accents, dark and light (generated) |
+| `data/glyphs.json` | App icon name to font glyph (generated) |
 | `fonts/GoogleSansFlex.ttf` | UI font |
 | `fonts/MaterialSymbolsRounded.ttf` | Icon font, only the used glyphs (generated) |
 | `fonts/licenses/` | Font licence texts |
@@ -31,13 +30,13 @@ An app that ships these fonts must ship the licence text with them.
 
 Do not edit generated files by hand. Run these from the repo root.
 
-Colour palette (`qml/Palette.js`):
+Colour palette (`data/palette.json`):
 ```bash
 python -m pip install materialyoucolor
 python scripts/gen_palette.py
 ```
 
-Icons (`qml/IconGlyphs.js` and `fonts/MaterialSymbolsRounded.ttf`):
+Icons (`data/glyphs.json` and `fonts/MaterialSymbolsRounded.ttf`):
 
 1. Add or change an entry in `scripts/icons.json`.
 2. Download once from [google/material-design-icons](https://github.com/google/material-design-icons), folder `variablefont/`:

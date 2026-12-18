@@ -2,7 +2,7 @@
 
 [English](README.md) | 繁體中文
 
-RiserBot 的 Pi UI 與桌面端共用的 UI 資源：配色、圖示表、字型和一個 C++ 標頭檔。這裡沒有東西需要編譯。
+RiserBot 的 Pi UI 與桌面端共用的 UI 資源：配色、圖示表和字型（純資料檔，不含任何框架程式碼）。這裡沒有東西需要編譯。
 
 [riserbot-frontend](https://github.com/the-riser-bot/riserbot-frontend) 和 [riserbot-desktop](https://github.com/the-riser-bot/riserbot-desktop) 以 git submodule `external/ui-common` 引用它。
 
@@ -10,9 +10,8 @@ RiserBot 的 Pi UI 與桌面端共用的 UI 資源：配色、圖示表、字型
 
 | 路徑 | 說明 |
 |---|---|
-| `src/Singleton.h` | `RB_SINGLETON`：QML 與 C++ 共用同一個實例 |
-| `qml/Palette.js` | Material 3 配色，九種強調色，深色與淺色（自動產生） |
-| `qml/IconGlyphs.js` | 程式內的圖示名稱對應字型字符（自動產生） |
+| `data/palette.json` | Material 3 配色，九種強調色，深色與淺色（自動產生） |
+| `data/glyphs.json` | 程式內的圖示名稱對應字型字符（自動產生） |
 | `fonts/GoogleSansFlex.ttf` | UI 字型 |
 | `fonts/MaterialSymbolsRounded.ttf` | 圖示字型，只含用到的字符（自動產生） |
 | `fonts/licenses/` | 字型授權全文 |
@@ -31,13 +30,13 @@ RiserBot 的 Pi UI 與桌面端共用的 UI 資源：配色、圖示表、字型
 
 自動產生的檔案不要手動修改。以下指令在 repo 根目錄執行。
 
-配色（`qml/Palette.js`）：
+配色（`data/palette.json`）：
 ```bash
 python -m pip install materialyoucolor
 python scripts/gen_palette.py
 ```
 
-圖示（`qml/IconGlyphs.js` 與 `fonts/MaterialSymbolsRounded.ttf`）：
+圖示（`data/glyphs.json` 與 `fonts/MaterialSymbolsRounded.ttf`）：
 
 1. 在 `scripts/icons.json` 新增或修改項目。
 2. 從 [google/material-design-icons](https://github.com/google/material-design-icons) 的 `variablefont/` 資料夾下載一次：
