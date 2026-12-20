@@ -27,11 +27,14 @@ OUT = Path(__file__).resolve().parent.parent / "data" / "palette.json"
 
 # Accent name -> seed colour (the swatch `preview` colours); None = neutral grey.
 SEEDS = {
-    "red": 0xFF4D4D, "orange": 0xFF8A1F, "yellow": 0xE4FF1A, "green": 0x3DDC84,
+    "red": 0xFF5547, "orange": 0xFF8A1F, "yellow": 0xFFC400, "green": 0x3DDC84,
     "blue": 0x2F9BFF, "indigo": 0x7B6CFF, "violet": 0xC264FF, "white": None, "black": None,
 }
 # Neutral accents: (dark primary tone, light primary tone)
 NEUTRAL_PRIMARY_TONE = {"white": (90, 45), "black": (60, 20)}
+# Hued accents whose default primary tone (80 dark / 40 light) reads wrong: red turns pink, orange turns peach at 80, yellow turns olive at 40
+TONE_OVERRIDE = {"red": (68, 44), "orange": (72, 46), "yellow": (80, 44)}
+NEUTRAL_PRIMARY_TONE.update(TONE_OVERRIDE)
 
 ERROR = {
     "light": {"error": "#B3261E", "onError": "#FFFFFF", "errorContainer": "#F9DEDC", "onErrorContainer": "#410E0B"},
